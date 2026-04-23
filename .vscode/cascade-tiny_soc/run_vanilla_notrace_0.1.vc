@@ -1,0 +1,14 @@
+--Mdir .
+--cc
++incdir+/cascade-meta/design-processing/common/dv
+-CFLAGS -I/cascade-meta/design-processing/common/dv
++incdir+src/run_vanilla_notrace_0.1/dv
+-CFLAGS -Isrc/run_vanilla_notrace_0.1/dv
+src/run_vanilla_notrace_0.1/generated/out/vanilla.sv
+/cascade-meta/design-processing/common/src/sram_mem.sv
+src/run_vanilla_notrace_0.1/src/ariane_tiny_soc.sv
+--top-module ariane_tiny_soc
+--exe
+/cascade-meta/design-processing/common/dv/common_functions.cc
+/cascade-meta/design-processing/common/dv/elfloader.cc
+src/run_vanilla_notrace_0.1/dv/toplevel.cc

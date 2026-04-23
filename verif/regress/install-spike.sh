@@ -9,7 +9,7 @@
 # Original Author: Jean-Roch COULON - Thales
 
 if [ -z ${NUM_JOBS} ]; then
-  NUM_JOBS=1
+  NUM_JOBS=8
 fi
 
 ROOT_PROJECT=$(readlink -f $(dirname "${BASH_SOURCE[0]}")/../..)

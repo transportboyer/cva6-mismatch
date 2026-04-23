@@ -49,10 +49,14 @@ LLVM_DIR=llvm-project
 NEWLIB_DIR=newlib
 
 # Address of the Git repositories
-BINUTILS_REPO=https://sourceware.org/git/binutils-gdb.git
+BINUTILS_REPO=https://mirrors.tuna.tsinghua.edu.cn/git/binutils-gdb.git
 GCC_REPO=https://github.com/gcc-mirror/gcc.git
 LLVM_REPO=https://github.com/llvm/llvm-project.git
-NEWLIB_REPO=https://sourceware.org/git/newlib-cygwin.git
+NEWLIB_REPO=https://github.com/mirror/newlib-cygwin.git
+# BINUTILS_REPO=https://sourceware.org/git/binutils-gdb.git
+# GCC_REPO=https://github.com/gcc-mirror/gcc.git
+# LLVM_REPO=https://github.com/llvm/llvm-project.git
+# NEWLIB_REPO=https://sourceware.org/git/newlib-cygwin.git
 
 
 BINUTILS_CONFIGURE_OPTS() {

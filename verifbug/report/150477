@@ -1,0 +1,85 @@
+Title: CVA6 RTL 与 Spike 在 执行fmadd.d + CSR 序列后产生差异
+
+我们在 CVA6 RTL 上执行差分模糊测试：用随机生成的测试程序同时驱动 Verilator 仿真中的 CVA6 RTL 和 Spike ISA 模拟器。
+测试环境：
+- CVA6 commit：02e11e3b9d9e6a087dc4811b933bf0cc80156e1a
+- 目标配置：cv64a6_imafdc_sv39（RV64G）
+- Verilator：5.005（自编译）
+- Spike：1.1.1-dev（自编译）
+说明：
+我们没有verialtor详细的日志，只有一个包含用于差分的值的日志。我们在程序最后将值导出进行差分。下文mismatch分析中的offset是相关日志中的行号，pc主要是spike日志中的pc。我们对mismatch进行了简单的溯源，得到一个粗略的错误产生的来源猜测。
+差异结果：
+出现 2 处不一致
+
+  z42 MISMATCH
+    Verilator value:  0x4000000000000000  (line 34130)
+    Spike value:      0x0000000000000000  (line 97266)
+    Dump (load):      ld      t4, 1904(s9)  (line 97264)
+    Mem address:      0x00000000800610d0
+    Dependency chain:
+    [store] fsd     ft6, 1904(s9)  (line 38671)  stored 0x0000000000000000
+    [src]   ft6 (f6) = 0x0000000000000000
+    [write] core   0: 0x00000000800a1634 (0x32337343) fmadd.d ft6, ft6, ft3, ft6  (line 38659)  ft6 (f6) = 0x0000000000000000
+    [src]   core   0: 0x000000008007ef24 (0xd23491d3) fcvt.d.lu ft3, s1  (line 38490)  f3 (f3) = 0x0000000000000000
+    [src]   core   0: 0x000000008007ef00 (0x142054f3) csrrwi  s1, scause, 0  (line 38472)  x9 (x9) = 0x0000000000000000
+    [csr]   csrrwi  s1, scause, 0  (line 38462)  CSR scause = 0x0000000000000000
+    [csr]   csrrwi  s1, scause, 0  (line 38462)  CSR scause <- 0x0000000000000000  (written here)
+  z45 MISMATCH
+    Verilator value:  0x0000000000000002  (line 34133)
+    Spike value:      0x0000000000000000  (line 97275)
+    Dump (load):      ld      t4, 1928(s9)  (line 97273)
+    Mem address:      0x00000000800610e8
+    Dependency chain:
+    [store] sd      s1, 1928(s9)  (line 38703)  stored 0x0000000000000000
+    [src]   s1 (x9) = 0x0000000000000000
+    [write] core   0: 0x00000000800a1674 (0x140394f3) csrrw   s1, sscratch, t2  (line 38679)  s1 (x9) = 0x0000000000000000
+    [csr]   csrrw   a0, sscratch, ra  (line 38651)  CSR sscratch = 0x0000000000000000
+    [csr]   csrrw   a0, sscratch, ra  (line 38651)  CSR sscratch <- 0x0000000000000000  (written here)
+    [src]   core   0: 0x00000000800a161c (0x1422d0f3) csrrwi  ra, scause, 5  (line 38647)  x1 (x1) = 0x0000000000000000
+    [csr]   csrrwi  s1, scause, 0  (line 38472)  CSR scause = 0x0000000000000000
+    [csr]   csrrwi  s1, scause, 0  (line 38472)  CSR scause <- 0x0000000000000000  (written here)
+
+
+Mismatch 1 — z42 @ 0x800610d0（offset 1904）
+CVA6 RTL (Verilator)  0x4000000000000000
+Spike  0x0000000000000000
+存储指令：fsd ft6, 1904(s9) @ PC 0x800a1664
+Spike 中 ft6 的值由以下指令链决定：
+0x800a161c: csrrwi  ra, scause, 5      # ra ← 0x0
+0x800a1628: fcvt.d.wu ft6, ra          # ft6 ← 0.0 (ra=0)
+0x800a1634: fmadd.d ft6, ft6, ft3, ft6 # 0.0*0.0+0.0 = 0.0
+0x800a1664: fsd     ft6, 1904(s9)      # mem[0x800610d0] ← 0.0
+ft3 的来源回溯：
+0x8007ef00: csrrwi  s1, scause, 0      # s1 ← 0x0
+0x8007ef24: fcvt.d.lu ft3, s1          # ft3 ← 0.0 (s1=0)
+
+Mismatch 2 — z45 
+CVA6 RTL (Verilator) 0x0000000000000002  
+Spike   0x0000000000000000   
+存储指令：sd s1, 1928(s9) @ PC 0x800a22e8
+Spike 中 s1 的值由以下指令链决定：
+0x800a161c: csrrwi  ra, scause, 5       # ra ← 0x0
+0x800a1624: csrrw   a0, sscratch, ra    # sscratch ← 0x0, a0 ← old_sscratch(0x4)
+0x800a1674: csrrw   s1, sscratch, t2    # s1 ← sscratch(0x0), sscratch ← 0x80
+0x800a22e8: sd      s1, 1928(s9)        # mem[0x800610e8] ← 0x0
+
+复现环境：
+elf在附件中，分别是spike版本和rtl版本，除了程序最后的和值导出相关指令不同，其他用于fuzz的指令完全一致。
+除此之外，我们提供了仓库包含编译好的软件模型，以及简单的分析脚本anymismatch.sh，可以对elf（在bugelf中）产生的mismatch进行复现，在目录cva6/verifbug里。仓库链接：
+
+
+
+We do not have detailed logs from the verialtor; we only have a log that contains the values used for differential analysis. At the end of the program, we export these values for further differential processing. The 'offset' mentioned in the mismatch analysis below refers to the line number in the relevant logs, while 'pc' mainly refers to the values in the spike logs. We have conducted a simple tracing of the mismatches to obtain a rough estimate of where the errors originated from.
+
+Elf is in the attachment, the spike version and the rtl version, except for the last sum value export related instructions of the program, the other instructions for fuzz are exactly the same.
+
+
+ CVA6 FPU 在处理 fadd.s 遇到非法 NaN-boxing 时的异常处理逻辑，以及 csrw fcsr 对 FPU 流水线停顿/恢复的控制信号。
+
+
+前面的 fadd.s 因为遇到了非 NaN-boxed 操作数，导致 CVA6 的 FPU 内部管线卡死或输出了垃圾有效的中间结果。
+紧接着的 csrrw 写入 fcsr，可能触发了 FPU 状态机的部分复位或异常处理逻辑，但复位不彻底。
+当 fmadd.d 进入 FPU 时，由于前序指令的污染或 fcsr 写入导致的时序违例，FMADD 单元没有正确接收到 ft6 和 ft3 的操作数（全 0），而是读到了 FPU 内部寄存器堆里残留的垃圾数据，或者某个未初始化的默认常量（恰好在那个周期被映射成了 0x4000000000000000 即 2.0）
+
+
+

@@ -1,0 +1,44 @@
+Starting getting env variables.
+SIMLEN set to 200000 ticks.
+Loading RAM ELF: /home/ubuntu/cva6/mytest/rtl881540_cva6_353061_146.elf
+Opening ELF at path: /home/ubuntu/cva6/mytest/rtl881540_cva6_353061_146.elf
+Dump of reg x01: 0xfff00f13300d2073.
+Dump of reg x02: 0x0000000000000000.
+Dump of reg x03: 0x000000008000b3e8.
+Dump of reg x04: 0x0b0ab0870a8ab007.
+Dump of reg x05: 0x0000000080016eec.
+Dump of reg x06: 0x0d0ab2870c8ab207.
+Dump of reg x07: 0x0e0ab3870d8ab307.
+Dump of reg x08: 0x000ab0830e8ab407.
+Dump of reg x09: 0x000000008004fd30.
+Dump of reg x10: 0x020ab283018ab203.
+Dump of reg x11: 0x030ab383028ab303.
+Dump of reg x12: 0x040ab483038ab403.
+Dump of reg x13: 0x050ab583048ab503.
+Dump of reg x14: 0x060ab683058ab603.
+Dump of reg x15: 0x3489cc3e5c0921ef.
+Dump of reg x16: 0x00000000ffffffff.
+Dump of reg x17: 0x0000000000000200.
+Dump of reg x18: 0x0a0aba83098aba03.
+Dump of reg x19: 0x3489cc3e5c0921ef.
+Dump of reg x20: 0xb94e9fe014a3e5be.
+Dump of reg x21: 0x6968343e5a1637b1.
+Dump of reg x22: 0x0000000000000000.
+Dump of reg x23: 0x0000000000000000.
+Dump of reg f00: 0x0000000000000000.
+Dump of reg f01: 0xffffffff00000000.
+Dump of reg f02: 0xffffffff7fc00000.
+Dump of reg f03: 0xffffffff7fc00000.
+Dump of reg f04: 0x0000000000000000.
+Dump of reg f05: 0x0000000000000000.
+Dump of reg f06: 0x7ff8000000000000.
+Dump of reg f07: 0xffffffffbf800000.
+Dump of reg f08: 0x0000000000000000.
+Dump of reg f09: 0x0000000000000000.
+Dump of reg f10: 0x0000000000000000.
+Dump of reg f11: 0x0000000000000000.
+Dump of reg f12: 0x0000000000000000.
+Dump of reg f13: 0x0000000000000000.
+Found a stop request. Stopping the benchmark after 50 more ticks.
+Testbench complete!
+Elapsed time: 1978.

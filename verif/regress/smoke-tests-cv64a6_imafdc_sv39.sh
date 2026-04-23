@@ -30,7 +30,6 @@ source ./verif/regress/install-riscv-arch-test.sh
 
 # setup sim env
 source ./verif/sim/setup-env.sh
-
 echo "$SPIKE_INSTALL_DIR$"
 
 if ! [ -n "$UVM_VERBOSITY" ]; then

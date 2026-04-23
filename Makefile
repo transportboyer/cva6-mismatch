@@ -5,13 +5,15 @@
 # questa library
 library        ?= work
 # verilator lib
-ver-library    ?= work-ver
+# ver-library    ?= work-ver
+ver-library    ?= work-ver-tiny
 # vcs lib
 vcs-library    ?= work-vcs
 # library for DPI
 dpi-library    ?= work-dpi
 # Top level module to compile
-top_level      ?= ariane_tb
+# top_level      ?= ariane_tb
+top_level      ?= ariane_tiny_soc
 # Top level path
 top_level_path ?= corev_apu/tb/$(top_level).sv
 # Maximum amount of cycles for a successful simulation run
@@ -27,7 +29,7 @@ VCOM ?= vcom$(questa_version)
 VLIB ?= vlib$(questa_version)
 VMAP ?= vmap$(questa_version)
 # verilator version
-verilator             ?= verilator
+verilator             ?= $(VERILATOR_INSTALL_DIR)/bin/verilator
 # traget option
 target-options ?=
 # additional defines
@@ -145,7 +147,8 @@ CFLAGS += -I$(QUESTASIM_HOME)/include         \
           -I$(VL_INC_DIR)/vltstd              \
           -I$(RISCV)/include                  \
           -I$(SPIKE_INSTALL_DIR)/include      \
-          -std=c++17 -I$(CVA6_REPO_DIR)/corev_apu/tb/dpi -O3
+          -std=c++17 -I$(CVA6_REPO_DIR)/corev_apu/tb/dpi 
+# -O3
 
 ifdef XCELIUM_HOME
 CFLAGS += -I$(XCELIUM_HOME)/tools/include
@@ -672,11 +675,35 @@ verilate_command := $(verilator) --no-timing verilator_config.vlt               
                     $(filter-out %.vhd, $(ariane_pkg))                                                           \
                     $(filter-out core/fpu_wrap.sv, $(filter-out %.vhd, $(filter-out %_config_pkg.sv, $(src))))   \
                     +define+$(defines)$(if $(TRACE_FAST),+VM_TRACE)$(if $(TRACE_COMPACT),+VM_TRACE+VM_TRACE_FST) \
-                    corev_apu/tb/common/mock_uart.sv                                                             \
-                    +incdir+corev_apu/axi_node                                                                   \
+                    corev_apu/tb/common/mock_uart.sv        \
+					verif/tb/core/tb_components/axi_master_connect.sv\
+                    corev_apu/tb/tiny_soc/ariane_mem_top.sv \
+                    corev_apu/tb/tiny_soc/sram_mem.sv \
+                    corev_apu/tb/tiny_soc/ariane_tiny_soc.sv \
+                    corev_apu/tb/tiny_soc/axi_join.sv \
+                    +incdir+corev_apu/tb/tiny_soc/include\
+					+incdir+corev_apu/axi_node                                                                 \
                     $(if $(verilator_threads), --threads $(verilator_threads))                                   \
                     --unroll-count 256                                                                           \
-                    -Wall                                                                                        \
+                    -Wall       \
+					-Wno-CMPCONST\
+					-Wno-LATCH \
+                    -Wno-MODDUP                                                                                 \
+          			-Wno-PINMISSING\
+          			-Wno-WIDTH\
+          			-Wno-WIDTHCONCAT\
+          			-Wno-VARHIDDEN\
+          			-Wno-SYMRSVDWORD\
+          			-Wno-CASEINCOMPLETE\
+          			-Wno-UNSIGNED\
+          			-Wno-UNDRIVEN\
+          			-Wno-ALWCOMBORDER\
+          			-Wno-IMPORTSTAR\
+          			-Wno-SYNCASYNCNET\
+          			-Wno-BLKSEQ\
+          			-Wno-LITENDIAN\
+          			-Wno-UNPACKED\
+          			-Wno-SELRANGE\
                     -Werror-PINMISSING                                                                           \
                     -Werror-IMPLICIT                                                                             \
                     -Wno-fatal                                                                                   \
@@ -693,20 +720,20 @@ verilate_command := $(verilator) --no-timing verilator_config.vlt               
                     $(if $(TRACE_COMPACT), --trace-fst $(VL_INC_DIR)/verilated_fst_c.cpp)                        \
                     $(if $(TRACE_FAST), --trace $(VL_INC_DIR)/verilated_vcd_c.cpp)                               \
                     -LDFLAGS "-L$(RISCV)/lib -L$(SPIKE_INSTALL_DIR)/lib -Wl,-rpath,$(RISCV)/lib -Wl,-rpath,$(SPIKE_INSTALL_DIR)/lib -lfesvr -lriscv -ldisasm -lyaml-cpp $(if $(PROFILE), -g -pg,) -lpthread $(if $(TRACE_COMPACT), -lz,)" \
-                    -CFLAGS "$(CFLAGS)$(if $(PROFILE), -g -pg,) -DVL_DEBUG -I$(SPIKE_INSTALL_DIR)"               \
+                    -CFLAGS "$(CFLAGS)$(if $(PROFILE), -g -pg,) -DVL_DEBUG  -I$(SPIKE_INSTALL_DIR) -I/home/ubuntu/cva6/corev_apu/tb/tiny_soc/ -g -O0"        \
                     $(if $(SPIKE_TANDEM), +define+SPIKE_TANDEM, )                                                \
                     --cc --vpi                                                                                   \
-                    $(list_incdir) --top-module ariane_testharness                                               \
+                    $(list_incdir) --top-module ariane_tiny_soc                                               \
                     --threads-dpi none                                                                           \
-                    --Mdir $(ver-library) -O3                                                                    \
-                    --exe corev_apu/tb/ariane_tb.cpp corev_apu/tb/dpi/SimDTM.cc corev_apu/tb/dpi/SimJTAG.cc      \
-                    corev_apu/tb/dpi/remote_bitbang.cc corev_apu/tb/dpi/msim_helper.cc
+                    --Mdir $(ver-library)                                                                      \
+                    --exe corev_apu/tb/tiny_soc/toplevel.cc corev_apu/tb/tiny_soc/elfloader.cc corev_apu/tb/tiny_soc/common_functions.cc
 
 # User Verilator, at some point in the future this will be auto-generated
 verilate:
 	@echo "[Verilator] Building Model$(if $(PROFILE), for Profiling,)"
 	$(verilate_command)
-	cd $(ver-library) && $(MAKE) -j${NUM_JOBS} -f Variane_testharness.mk
+#  cd $(ver-library) && $(MAKE) -j${NUM_JOBS} -f Variane_testharness.mk
+	cd $(ver-library) && $(MAKE) -j${NUM_JOBS} -f Variane_tiny_soc.mk
 
 sim-verilator: verilate
 	$(ver-library)/Variane_testharness $(elf_file)
@@ -855,3 +882,6 @@ clean-altera: clean
 	check-benchmarks check-asm-tests                                          \
 	torture-gen torture-itest torture-rtest                                   \
 	run-torture run-torture-verilator check-torture check-torture-verilator
+
+# make verilate target=cv64a6_imafdc_sv39
+#cp -r work-ver-tiny /cascade-cva6/cascade/build/run_vanilla_notrace_new

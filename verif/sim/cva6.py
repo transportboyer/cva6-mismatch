@@ -980,10 +980,10 @@ def incorrect_version_exit(tool, tool_version, required_version):
 def check_cc_version():
   REQUIRED_GCC_VERSION = 11
 
-  cc_path = get_env_var("RISCV_CC")
+  cc_path =   get_env_var("RISCV_CC")
   cc_version = run_cmd(f"{cc_path} --version")
   cc_version_string = cc_version.split("\n")[0].split(" ")[2]
-  cc_version_number = re.split(r'\D+', cc_version_string)
+  cc_version_number = cc_version_string.split(".") # re.split(r'\D+', cc_version_string)
 
   logging.info(f"GCC Version: {cc_version_string}")
 
@@ -1036,8 +1036,8 @@ def check_spike_version():
 
 def check_verilator_version():
   REQUIRED_VERILATOR_VERSION = "5.008"
-
-  verilator_version_string = run_cmd("verilator --version")
+  verilator_path =   get_env_var("VERILATOR_INSTALL_DIR")
+  verilator_version_string = run_cmd(verilator_path +"/bin/verilator  --version")
   logging.info(f"Verilator Version: {verilator_version_string.strip()}")
   verilator_version = verilator_version_string.split(" ")[1]
 

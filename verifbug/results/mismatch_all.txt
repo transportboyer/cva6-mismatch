@@ -1,0 +1,100 @@
+1048576_cva6_45297_780
+Register mismatch (x12) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `45297`. State: 1. Expected `0x309b3830289b303`, got `0x8000350f`.
+
+
+
+1048576_cva6_150477_780
+Register mismatch (save2542) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `150477`. Expected `0x0`, got `0x4000000000000000`.
+  Register mismatch (save2545) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `150477`. Expected `0x0`, got `0x2`.
+
+
+
+ 
+n0
+
+1048576_cva6_62381_780
+Register mismatch (save5037) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `62381`. Expected `0x0`, got `0x4`.
+Register mismatch (save5055) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `62381`. Expected `0x0`, got `0x4`.
+Register mismatch (save5101) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `62381`. Expected `0x12a`, got `0x12b`.
+Register mismatch (save5102) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `62381`. Expected `0x12a`, got `0x12b`.
+
+
+524288_cva6_132689_380
+Register mismatch (x2) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `132689`. State: 1. Expected `0x5edd13300da073`, got `0x48630000`.
+Register mismatch (save6130) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `132689`. Expected `0xffffffff00000000`, got `0xffffffff41100000`.
+Register mismatch (save6137) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `132689`. Expected `0x0`, got `0x9`.
+Register mismatch (save6157) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `132689`. Expected `0x7b`, got `0x7d`.
+
+
+
+
+n1
+262144_cva6_23773_180
+Register mismatch (save1765) for params: memsize: `262144`, design_name: `cva6`, nmax_bbs: `180`, randseed: `23773`. Expected `0x0`, got `0x6`.
+Register mismatch (save1773) for params: memsize: `262144`, design_name: `cva6`, nmax_bbs: `180`, randseed: `23773`. Expected `0x0`, got `0x4018000000000000`.
+
+
+
+1048576_cva6_45297_780
+Register mismatch (x11) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `45297`. State: 1. Expected `0x209b2830189b203`, got `0x20f9f93`.
+Register mismatch (save399) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `45297`. Expected `0x1d1`, got `0x1d3`.
+
+
+524288_cva6_86602_380
+Register mismatch (save3331) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0xfffffff`, got `0xfff`.
+Register mismatch (save3332) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0x0`, got `0x9`.
+Register mismatch (save3333) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0x104`, got `0x34`.
+Register mismatch (save3334) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0xa`, got `0x2`.Register mismatch (save3340) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0xffffffffffffff94`, got `0xffffffffffffff95`.
+Register mismatch (save3402) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0x1f3`, got `0x1f4`.
+Register mismatch (save4296) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `86602`. Expected `0x8004cff0`, got `0x8006b730`.
+
+
+1048576_cva6_223112_780
+Register mismatch (save1637) for params: memsize: `1048576`, design_name: `cva6`, nmax_bbs: `780`, randseed: `223112`. Expected `0x0`, got `0x4`.
+
+
+524288_cva6_260728_380
+Register mismatch (save5053) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x6`, got `0x7fffffffffffffff`.
+  Register mismatch (save5054) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0xffffffff41100000`, got `0xffffffff7fc00000`.
+  Register mismatch (save5056) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x7ff8000000000000`, got `0xffffffff4f0002e2`.
+  Register mismatch (save5058) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0xffffffff40c00000`, got `0xffffffff00000000`.
+  Register mismatch (save5060) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0xffffffff40c00000`, got `0x41e0005c50000000`.
+  Register mismatch (save5061) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x9`, got `0x7fffffffffffffff`.
+  Register mismatch (save5062) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x0`, got `0xbff0000000000000`.
+  Register mismatch (save5068) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0xffffffff00000000`, got `0xffffffff41100000`.
+  Register mismatch (save5070) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x7ff8000000000000`, got `0x43d000b8a2349a49`.
+  Register mismatch (save5072) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x130`, got `0x0`.
+  Register mismatch (save5074) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x0`, got `0x9`.
+  Register mismatch (save5085) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x9`, got `0x7fffffffffffffff`.
+  Register mismatch (save5088) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x260`, got `0x0`.
+  Register mismatch (save5090) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x260`, got `0x0`.
+  Register mismatch (save5092) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x9`, got `0x7fffffffffffffff`.
+  Register mismatch (save5099) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0x9`, got `0x7fffffffffffffff`.
+  Register mismatch (save5124) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `260728`. Expected `0xc07fffffffffffff`, got `0xc080000000000000`.
+
+
+524288_cva6_289998_380
+Register mismatch (save3728) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `289998`. Expected `0xffffffff00000000`, got `0x41e000f9ee000000`.
+  Register mismatch (save3745) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `289998`. Expected `0x0`, got `0x9`.
+  Register mismatch (save4424) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `289998`. Expected `0x8001deb0`, got `0x80009c58`.
+
+524288_cva6_310227_380
+Register mismatch (save1011) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `310227`. Expected `0xffffffff42d80000`, got `0xffffffff42dc0000`.
+  Register mismatch (save1014) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `310227`. Expected `0x6c`, got `0x6e`.
+  Register mismatch (save1015) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `310227`. Expected `0x6c`, got `0x6e`.
+  Register mismatch (save1016) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `310227`. Expected `0xffffffff42d80000`, got `0xffffffff42dc0000`.
+  Register mismatch (save1020) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `310227`. Expected `0x6c`, got `0x6e`.
+  Register mismatch (save1021) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `310227`. Expected `0x405b000000000000`, got `0x405b800000000000`.
+
+
+524288_cva6_416461_380
+Register mismatch (x12) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `416461`. State: 1. Expected `0x288b3030208b283`, got `0x3dc`.
+Register mismatch (save8202) for params: memsize: `524288`, design_name: `cva6`, nmax_bbs: `380`, randseed: `416461`. Expected `0x112`, got `0x115`.
+
+
+
+
+
+
+
+
